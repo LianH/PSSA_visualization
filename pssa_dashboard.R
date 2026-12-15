@@ -24,6 +24,24 @@ ui <- fluidPage(
   
   #Navbar structure for UI
   navbarPage("PSSA Results", theme = shinytheme("cerulean"),
+             tabPanel("About", fluid = TRUE, icon = icon("info-circle"),
+                      fluidRow(
+                        column(6,
+                               #br(),
+                               h4(p("Welcome to the PSSA visualization.")),
+                               h5(p("This dashboard exists to provide insight into school and district level PSSA results."),
+                                  p("Data can be explored at grade or graduating class level."),
+                                  p("The information in this dashboard is intended for exploration only - for official PSSA results and reports please visit PA.gov."),
+                                  p("Please direct questions to Lian Hortensius (lian.hortensius@gmail.com)."),
+                               )),
+                        column(6,
+                               h4(
+                                 p("Data from ",
+                                   a("PA.gov PSSA Results",
+                                     href = "https://www.pa.gov/agencies/education/data-and-reporting/assessment-reporting")))
+                        )
+                      )
+             ),
              tabPanel("Grade Level", fluid = TRUE, icon = icon("calendar-week"),
                       tags$style(button_color_css),
                       # Sidebar layout with a input and output definitions
