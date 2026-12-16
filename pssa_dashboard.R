@@ -160,7 +160,7 @@ server <- function(input, output, session) {
     # For County comparison, use district level data because it is more complete than school level data
     dat_AC_summ <- dat_all_district %>%
       subset(Grade == input$Grade) %>%
-      subset(Group==input$StudentGroup)%>%
+      subset(Group == input$StudentGroup)%>%
       subset(Year %in% input$Year) %>%
       subset(toupper(County) %in% County_select) %>%
       subset(!is.na(`Percent Proficient`)) %>%
@@ -249,7 +249,8 @@ server <- function(input, output, session) {
                alpha=Class_Of)) +
       #    facet_wrap(~`School Name`) +
       geom_point() +
-      stat_smooth (geom="line", span=0.5) +
+#      stat_smooth (geom="line", span=0.5) +
+      geom_line(alpha=.1) +
       geom_smooth(se=FALSE, aes(group=`School Name`, lwd=I(2)))+
       ggtitle(paste0(input$c_Subject, " PSSA Scores in ", input$c_SD)) +
       ylab(paste0("Percent ", input$c_OutputVar)) +
